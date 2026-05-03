@@ -12,4 +12,4 @@ The spring-petclinic-mod project is forked from the official spring-petclinic. S
 
 Check the readme directly in the source folder, it will explain setup and installation.
 
-* For the task description, see the exercise slides
+* For the task description, see the exercise slides 
