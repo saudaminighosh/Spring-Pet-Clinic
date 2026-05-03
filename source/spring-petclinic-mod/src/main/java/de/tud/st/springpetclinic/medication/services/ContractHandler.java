@@ -66,6 +66,23 @@ public class ContractHandler {
 	public double calculateCurrentPriceSum(Contract contract) {
 		// TODO Task 1.a
 		return 0.00;
+	public Contract startContract(Owner owner, Contract contract) {
+		// TODO
+		return null;
+	}
+
+	public Contract useItem(Item item, Contract contract) {
+		// prints failure if item not available
+		// TODO
+		return null;
+	}
+
+	public double calculateCurrentPriceSum(Contract contract) {
+		double sum = 0.0;
+		for (var usedItem : contract.getUsedItems()) {
+			sum += usedItem.getPrice();
+		}
+		return sum;
 	}
 
 }

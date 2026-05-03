@@ -50,6 +50,8 @@ public class Contract {
 	}
 
 	public Contract() {
+	@SuppressWarnings("unused")
+	protected Contract() {
 	}
 
 	public String getDescription() {

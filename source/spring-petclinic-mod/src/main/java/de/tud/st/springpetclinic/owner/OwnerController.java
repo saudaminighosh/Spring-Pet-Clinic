@@ -179,5 +179,9 @@ class OwnerController {
 		this.owners.save(owner);
 		return "redirect:/owners/" + ownerId;
 	}
+	/*
+	 * TODO Task 1.c Add a new contract. Only process raw data here, USE
+	 * ContractHandler.startContract(...)
+	 */
 
 }
