@@ -28,66 +28,69 @@ import java.util.List;
 @Table(name = "contracts")
 public class Contract {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
 
-    private String name;
-    private String description;
+	private String name;
 
-    private double basePrice;
+	private String description;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "contract_id")
-    private List<UsedItem> usedItems;
+	private double basePrice;
 
-    public Contract(String description, double basePrice, String name, List<UsedItem> usedItems) {
-        this.description = description;
-        this.basePrice = basePrice;
-        this.name = name;
-        this.usedItems = usedItems;
-    }
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+	@JoinColumn(name = "contract_id")
+	private List<UsedItem> usedItems;
 
-    @SuppressWarnings("unused")
-    protected Contract() {}
+	public Contract(String description, double basePrice, String name, List<UsedItem> usedItems) {
+		this.description = description;
+		this.basePrice = basePrice;
+		this.name = name;
+		this.usedItems = usedItems;
+	}
 
-    public String getDescription() {
-        return description;
-    }
+	@SuppressWarnings("unused")
+	protected Contract() {
+	}
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+	public String getDescription() {
+		return description;
+	}
 
-    public double getBasePrice() {
-        return basePrice;
-    }
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
-    public void setBasePrice(double price) {
-        this.basePrice = price;
-    }
+	public double getBasePrice() {
+		return basePrice;
+	}
 
-    public void setId(long id) {
-        this.id = id;
-    }
+	public void setBasePrice(double price) {
+		this.basePrice = price;
+	}
 
-    public long getId() {
-        return id;
-    }
+	public void setId(long id) {
+		this.id = id;
+	}
 
-    public String getName() {
-        return name;
-    }
+	public long getId() {
+		return id;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public List<UsedItem> getUsedItems() {
-        return usedItems;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public void setUsedItems(List<UsedItem> usedItems) {
-        this.usedItems = usedItems;
-    }
+	public List<UsedItem> getUsedItems() {
+		return usedItems;
+	}
+
+	public void setUsedItems(List<UsedItem> usedItems) {
+		this.usedItems = usedItems;
+	}
+
 }

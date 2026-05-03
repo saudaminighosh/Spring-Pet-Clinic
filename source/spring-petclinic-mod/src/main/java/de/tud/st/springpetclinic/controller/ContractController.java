@@ -31,17 +31,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ContractController {
 
-	//autowired components, you can expect them to be available at runtime:
+	// autowired components, you can expect them to be available at runtime:
 	private final ContractRepository contractRepository;
+
 	private final ContractHandler contractHandler;
+
 	private final Storage storage;
+
 	private final OwnerRepository ownerRepository;
 
-	//Constructor is used for injection
-	public ContractController(ContractRepository contractRepository,
-							  ContractHandler contractHandler,
-							  Storage storage,
-							  OwnerRepository ownerRepository) {
+	// Constructor is used for injection
+	public ContractController(ContractRepository contractRepository, ContractHandler contractHandler, Storage storage,
+			OwnerRepository ownerRepository) {
 		this.contractRepository = contractRepository;
 		this.contractHandler = contractHandler;
 		this.storage = storage;
@@ -51,7 +52,7 @@ public class ContractController {
 	@GetMapping("/contracts.html")
 	public String showContracts(Model model) {
 
-		//TODO Task 1.a, USE ContractHandler.calculateCurrentPriceSum(...)
+		// TODO Task 1.a, USE ContractHandler.calculateCurrentPriceSum(...)
 
 		var owners = ownerRepository.findAllNotPaged();
 		model.addAttribute("listContracts", owners);
@@ -62,7 +63,7 @@ public class ContractController {
 	@GetMapping("/contracts/details.html")
 	public String showContractDetails(@RequestParam int contractId, Model model) {
 
-		//TODO Task 1.b Show details of contract
+		// TODO Task 1.b Show details of contract
 
 		return "";
 	}
