@@ -32,6 +32,8 @@
       Owner</a>
     <a th:href="@{__${owner.id}__/pets/new}" class="btn btn-primary">Add
       New Pet</a>
+    <a th:href="@{__${owner.id}__/contracts/new}" class="btn btn-primary">Add
+      New Contract</a>
   
     <br />
     <br />
@@ -74,6 +76,33 @@
   
     </table>
   
+    <br />
+    <h2>Contracts</h2>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Base Price</th>
+          <th>Used Items</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="contract : ${owner.bookedServices}">
+          <td th:text="${contract.name}"></td>
+          <td th:text="${contract.description}"></td>
+          <td th:text="${contract.basePrice}"></td>
+          <td th:text="${contract.usedItems != null ? contract.usedItems.size() : 0}"></td>
+          <td>
+            <a th:href="@{/contracts/__${contract.id}__/items/new(ownerId=${owner.id})}"
+              class="btn btn-default btn-sm">Add Item</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
   </body>
 
 </html>

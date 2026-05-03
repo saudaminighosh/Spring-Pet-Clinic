@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+  <h2>Add Item to Contract</h2>
+
+  <table class="table table-striped">
+    <tr>
+      <th>Contract</th>
+      <td th:text="${contract.name}"></td>
+    </tr>
+    <tr>
+      <th>Description</th>
+      <td th:text="${contract.description}"></td>
+    </tr>
+  </table>
+
+  <h3>Available Items</h3>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th>Price</th>
+        <th>In Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="item : ${items}">
+        <td th:text="${item.description}"></td>
+        <td th:text="${item.price}"></td>
+        <td th:text="${item.inStock}"></td>
+        <td>
+          <form th:action="@{/contracts/__${contract.id}__/items/new}" method="post">
+            <input type="hidden" name="itemId" th:value="${item.id}" />
+            <input type="hidden" name="ownerId" th:value="${ownerId}" />
+            <button type="submit" class="btn btn-primary btn-sm"
+              th:disabled="${item.inStock le 0}">Add</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{/owners/__${ownerId}__}" class="btn btn-default">Back to Owner</a>
+
+</body>
+
+</html>

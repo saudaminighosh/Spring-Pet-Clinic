@@ -18,7 +18,11 @@ package de.tud.st.springpetclinic.medication.services;
 
 import de.tud.st.springpetclinic.owner.owner.Owner;
 import de.tud.st.springpetclinic.system.storage.Item;
+import de.tud.st.springpetclinic.system.storage.Storage;
+import de.tud.st.springpetclinic.system.storage.UsedItem;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 
 /**
  * @author Karl Kegel
@@ -26,19 +30,41 @@ import org.springframework.stereotype.Service;
 @Service
 public class ContractHandler {
 
+	private final ContractRepository contractRepository;
+
+	private final Storage storage;
+
+	public ContractHandler(ContractRepository contractRepository, Storage storage) {
+		this.contractRepository = contractRepository;
+		this.storage = storage;
+	}
+
 	public Contract startContract(Owner owner, Contract contract) {
-		// TODO
-		return null;
+		if (contract.getUsedItems() == null) {
+			contract.setUsedItems(new ArrayList<>());
+		}
+		if (owner.bookedServices == null) {
+			owner.bookedServices = new ArrayList<>();
+		}
+		owner.bookedServices.add(contract);
+		return contract;
 	}
 
 	public Contract useItem(Item item, Contract contract) {
-		// prints failure if item not available
-		// TODO
-		return null;
+		if (item.getInStock() <= 0) {
+			System.out.println("Item not available: " + item.getDescription());
+			return contract;
+		}
+		UsedItem usedItem = new UsedItem(item.getDescription(), item.getPrice());
+		contract.getUsedItems().add(usedItem);
+		item.setInStock(item.getInStock() - 1);
+		storage.save(item);
+		contractRepository.save(contract);
+		return contract;
 	}
 
 	public double calculateCurrentPriceSum(Contract contract) {
-		// TODO
+		// TODO Task 1.a
 		return 0.00;
 	}
 

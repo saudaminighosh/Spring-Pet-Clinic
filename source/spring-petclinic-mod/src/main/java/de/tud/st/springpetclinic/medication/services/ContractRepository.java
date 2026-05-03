@@ -25,7 +25,7 @@ import java.util.Collection;
 /**
  * @author Karl Kegel
  */
-public interface ContractRepository extends CrudRepository<Contract, Integer> {
+public interface ContractRepository extends CrudRepository<Contract, Long> {
 
 	// @Query("SELECT contract FROM Contract contract")
 	// @Transactional(readOnly = true)

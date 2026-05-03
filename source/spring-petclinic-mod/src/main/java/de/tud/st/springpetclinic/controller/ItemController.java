@@ -16,13 +16,16 @@
 
 package de.tud.st.springpetclinic.controller;
 
+import de.tud.st.springpetclinic.medication.services.Contract;
 import de.tud.st.springpetclinic.medication.services.ContractHandler;
 import de.tud.st.springpetclinic.medication.services.ContractRepository;
-import de.tud.st.springpetclinic.owner.owner.OwnerRepository;
+import de.tud.st.springpetclinic.system.storage.Item;
 import de.tud.st.springpetclinic.system.storage.Storage;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
@@ -31,22 +34,33 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ItemController {
 
-	// autowired components, you can expect them to be available at runtime:
 	private final ContractRepository contractRepository;
 
 	private final ContractHandler contractHandler;
 
 	private final Storage storage;
 
-	// Constructor is used for injection
 	public ItemController(ContractRepository contractRepository, ContractHandler contractHandler, Storage storage) {
 		this.contractRepository = contractRepository;
 		this.contractHandler = contractHandler;
 		this.storage = storage;
 	}
 
-	/*
-	 * TODO Task 1.d Add an item to a contract. Use ContractHandler.useItem(...)
-	 */
+	@GetMapping("/contracts/{contractId}/items/new")
+	public String initAddItemForm(@PathVariable long contractId, @RequestParam int ownerId, Model model) {
+		Contract contract = contractRepository.findById(contractId).orElseThrow();
+		model.addAttribute("contract", contract);
+		model.addAttribute("items", storage.findAll());
+		model.addAttribute("ownerId", ownerId);
+		return "contracts/addItemForm";
+	}
+
+	@PostMapping("/contracts/{contractId}/items/new")
+	public String processAddItem(@PathVariable long contractId, @RequestParam int itemId, @RequestParam int ownerId) {
+		Contract contract = contractRepository.findById(contractId).orElseThrow();
+		Item item = storage.findById(itemId);
+		contractHandler.useItem(item, contract);
+		return "redirect:/owners/" + ownerId;
+	}
 
 }

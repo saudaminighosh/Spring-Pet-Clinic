@@ -49,8 +49,7 @@ public class Contract {
 		this.usedItems = usedItems;
 	}
 
-	@SuppressWarnings("unused")
-	protected Contract() {
+	public Contract() {
 	}
 
 	public String getDescription() {

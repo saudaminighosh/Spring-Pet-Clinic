@@ -18,6 +18,8 @@ package de.tud.st.springpetclinic.owner;
 import java.util.List;
 import java.util.Map;
 
+import de.tud.st.springpetclinic.medication.services.Contract;
+import de.tud.st.springpetclinic.medication.services.ContractHandler;
 import de.tud.st.springpetclinic.owner.owner.Owner;
 import de.tud.st.springpetclinic.owner.owner.OwnerRepository;
 import org.springframework.data.domain.Page;
@@ -51,8 +53,11 @@ class OwnerController {
 
 	private final OwnerRepository owners;
 
-	public OwnerController(OwnerRepository clinicService) {
+	private final ContractHandler contractHandler;
+
+	public OwnerController(OwnerRepository clinicService, ContractHandler contractHandler) {
 		this.owners = clinicService;
+		this.contractHandler = contractHandler;
 	}
 
 	@InitBinder
@@ -161,9 +166,18 @@ class OwnerController {
 		return mav;
 	}
 
-	/*
-	 * TODO Task 1.c Add a new contract. Only process raw data here, USE
-	 * ContractHandler.startContract(...)
-	 */
+	@GetMapping("/owners/{ownerId}/contracts/new")
+	public String initNewContractForm(@ModelAttribute("owner") Owner owner, Model model) {
+		model.addAttribute("contract", new Contract());
+		return "owners/createContractForm";
+	}
+
+	@PostMapping("/owners/{ownerId}/contracts/new")
+	public String processNewContractForm(@PathVariable("ownerId") int ownerId, Contract contract) {
+		Owner owner = this.owners.findById(ownerId);
+		this.contractHandler.startContract(owner, contract);
+		this.owners.save(owner);
+		return "redirect:/owners/" + ownerId;
+	}
 
 }
