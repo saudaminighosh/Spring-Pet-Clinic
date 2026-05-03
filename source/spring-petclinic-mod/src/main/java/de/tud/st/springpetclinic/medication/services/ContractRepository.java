@@ -27,8 +27,8 @@ import java.util.Collection;
  */
 public interface ContractRepository extends CrudRepository<Contract, Integer> {
 
-	//@Query("SELECT contract FROM Contract contract")
-	//@Transactional(readOnly = true)
+	// @Query("SELECT contract FROM Contract contract")
+	// @Transactional(readOnly = true)
 	@Transactional(readOnly = true)
 	Collection<Contract> findAll() throws DataAccessException;
 

@@ -31,16 +31,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ItemController {
 
-	//autowired components, you can expect them to be available at runtime:
+	// autowired components, you can expect them to be available at runtime:
 	private final ContractRepository contractRepository;
+
 	private final ContractHandler contractHandler;
+
 	private final Storage storage;
 
-
-	//Constructor is used for injection
-	public ItemController(ContractRepository contractRepository,
-                          ContractHandler contractHandler,
-                          Storage storage) {
+	// Constructor is used for injection
+	public ItemController(ContractRepository contractRepository, ContractHandler contractHandler, Storage storage) {
 		this.contractRepository = contractRepository;
 		this.contractHandler = contractHandler;
 		this.storage = storage;

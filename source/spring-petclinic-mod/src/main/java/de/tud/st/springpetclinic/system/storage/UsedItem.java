@@ -27,31 +27,33 @@ import jakarta.persistence.Table;
 @Table(name = "used_items")
 public class UsedItem extends BaseEntity {
 
-    private String description;
+	private String description;
 
-    private double price;
+	private double price;
 
-    public UsedItem(String description, double price) {
-        this.description = description;
-        this.price = price;
-    }
+	public UsedItem(String description, double price) {
+		this.description = description;
+		this.price = price;
+	}
 
-    @SuppressWarnings("unused")
-    protected UsedItem() {}
+	@SuppressWarnings("unused")
+	protected UsedItem() {
+	}
 
-    public String getDescription() {
-        return description;
-    }
+	public String getDescription() {
+		return description;
+	}
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
-    public double getPrice() {
-        return price;
-    }
+	public double getPrice() {
+		return price;
+	}
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
+	public void setPrice(double price) {
+		this.price = price;
+	}
+
 }
