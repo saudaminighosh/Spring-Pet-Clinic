@@ -16,7 +16,7 @@
 
 package de.tud.st.springpetclinic.system.storage;
 
-import de.tud.st.springpetclinic.model.Vet;
+import de.tud.st.springpetclinic.system.storage.Item;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.repository.Repository;
 
@@ -25,7 +25,7 @@ import java.util.Collection;
 /**
  * @author Karl Kegel
  */
-public interface Storage extends Repository<Vet, Integer> {
+public interface Storage extends Repository<Item, Integer> {
 
 	Collection<Item> findAll() throws DataAccessException;
 

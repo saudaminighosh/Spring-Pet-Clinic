@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+<h2>Add New Contract</h2>
+<h4>Owner: <span th:text="${owner.firstName + ' ' + owner.lastName}"></span></h4>
+
+<form th:action="@{/contracts/new}" method="post">
+
+    <!-- hidden field carries the ownerId to the POST handler -->
+    <input type="hidden" name="ownerId" th:value="${owner.id}" />
+
+    <div class="form-group">
+        <label for="name">Contract Name</label>
+        <input type="text" id="name" name="name" class="form-control"
+               required placeholder="e.g. Annual Care Package" />
+    </div>
+
+    <div class="form-group" style="margin-top: 10px;">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" class="form-control"
+               required placeholder="Short description of the contract" />
+    </div>
+
+    <div class="form-group" style="margin-top: 10px;">
+        <label for="basePrice">Base Price (€)</label>
+        <input type="number" id="basePrice" name="basePrice"
+               step="0.01" min="0" class="form-control"
+               required placeholder="0.00" />
+    </div>
+
+    <div style="margin-top: 15px;">
+        <button type="submit" class="btn btn-primary">Create Contract</button>
+        <a href="/contracts.html" class="btn btn-secondary" style="margin-left: 8px;">Cancel</a>
+    </div>
+
+</form>
+
+</body>
+</html>

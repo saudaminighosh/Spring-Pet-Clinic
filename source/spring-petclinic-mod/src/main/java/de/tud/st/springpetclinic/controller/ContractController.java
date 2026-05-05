@@ -16,14 +16,20 @@
 
 package de.tud.st.springpetclinic.controller;
 
+import de.tud.st.springpetclinic.medication.services.Contract;
 import de.tud.st.springpetclinic.medication.services.ContractHandler;
 import de.tud.st.springpetclinic.medication.services.ContractRepository;
+import de.tud.st.springpetclinic.owner.owner.Owner;
 import de.tud.st.springpetclinic.owner.owner.OwnerRepository;
 import de.tud.st.springpetclinic.system.storage.Storage;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author Karl Kegel
@@ -31,17 +37,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ContractController {
 
-	//autowired components, you can expect them to be available at runtime:
+	// autowired components, you can expect them to be available at runtime:
 	private final ContractRepository contractRepository;
+
 	private final ContractHandler contractHandler;
+
 	private final Storage storage;
+
 	private final OwnerRepository ownerRepository;
 
-	//Constructor is used for injection
-	public ContractController(ContractRepository contractRepository,
-							  ContractHandler contractHandler,
-							  Storage storage,
-							  OwnerRepository ownerRepository) {
+	// Constructor is used for injection
+	public ContractController(ContractRepository contractRepository, ContractHandler contractHandler, Storage storage,
+			OwnerRepository ownerRepository) {
 		this.contractRepository = contractRepository;
 		this.contractHandler = contractHandler;
 		this.storage = storage;
@@ -50,21 +57,47 @@ public class ContractController {
 
 	@GetMapping("/contracts.html")
 	public String showContracts(Model model) {
-
-		//TODO Task 1.a, USE ContractHandler.calculateCurrentPriceSum(...)
-
 		var owners = ownerRepository.findAllNotPaged();
-		model.addAttribute("listContracts", owners);
 
+		Map<Long, Double> priceSums = new HashMap<>();
+		for (var owner : owners) {
+			if (owner.bookedServices != null) {
+				for (var contract : owner.bookedServices) {
+					double price = contractHandler.calculateCurrentPriceSum(contract);
+					priceSums.put(contract.getId(), price);
+				}
+			}
+		}
+
+		model.addAttribute("listContracts", owners);
+		model.addAttribute("priceSums", priceSums);
 		return "contracts/contractsList";
 	}
 
 	@GetMapping("/contracts/details.html")
 	public String showContractDetails(@RequestParam int contractId, Model model) {
+		var contract = contractRepository.findById(contractId);
+		if (contract.isPresent()) {
+			model.addAttribute("contract", contract.get());
+		}
+		return "contracts/contractDetails";
+	}
 
-		//TODO Task 1.b Show details of contract
+	@GetMapping("/contracts/new")
+	public String showNewContractForm(@RequestParam int ownerId, Model model) {
+		Owner owner = ownerRepository.findById(ownerId);
+		model.addAttribute("owner", owner);
+		return "contracts/newContract";
+	}
 
-		return "";
+	@PostMapping("/contracts/new")
+	public String addContract(@RequestParam int ownerId, @RequestParam String name, @RequestParam String description,
+			@RequestParam double basePrice, Model model) {
+		Owner owner = ownerRepository.findById(ownerId);
+		Contract contract = new Contract(description, basePrice, name, new ArrayList<>());
+		contractHandler.startContract(owner, contract); // use ContractHandler instead
+		ownerRepository.save(owner);
+		return "redirect:/contracts.html";
 	}
 
 }

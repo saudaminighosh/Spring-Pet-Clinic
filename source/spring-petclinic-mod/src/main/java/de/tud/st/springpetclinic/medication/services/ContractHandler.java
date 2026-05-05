@@ -16,10 +16,11 @@
 
 package de.tud.st.springpetclinic.medication.services;
 
-
 import de.tud.st.springpetclinic.owner.owner.Owner;
 import de.tud.st.springpetclinic.system.storage.Item;
 import org.springframework.stereotype.Service;
+import de.tud.st.springpetclinic.system.storage.Item;
+import de.tud.st.springpetclinic.system.storage.UsedItem;
 
 /**
  * @author Karl Kegel
@@ -27,20 +28,27 @@ import org.springframework.stereotype.Service;
 @Service
 public class ContractHandler {
 
-    public Contract startContract(Owner owner, Contract contract){
-        //TODO
-        return null;
-    }
+	public Contract startContract(Owner owner, Contract contract) {
+		// TODO
+		owner.bookedServices.add(contract);
+		return contract;
+	}
 
-    public Contract useItem(Item item, Contract contract){
-        //prints failure if item not available
-        //TODO
-        return null;
-    }
+	public Contract useItem(Item item, Contract contract) {
+		// prints failure if item not available
+		// TODO
+		UsedItem usedItem = new UsedItem(item.getDescription(), item.getPrice());
+		contract.getUsedItems().add(usedItem);
+		return contract;
+	}
 
-    public double calculateCurrentPriceSum(Contract contract){
-        //TODO
-        return 0.00;
-    }
+	public double calculateCurrentPriceSum(Contract contract) {
+		// TODO
+		double sum = 0.0;
+		for (var usedItem : contract.getUsedItems()) {
+			sum += usedItem.getPrice();
+		}
+		return sum;
+	}
 
 }

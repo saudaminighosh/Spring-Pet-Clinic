@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+<h2>Add Item to Contract</h2>
+
+<h3 th:text="${contract.name}"></h3>
+
+<form method="post" th:action="@{/contracts/addItem(contractId=${contract.id})}">
+    <div class="form-group">
+        <label>Select Item:</label>
+        <select name="itemId" class="form-control">
+            <option th:each="item : ${items}"
+                    th:value="${item.id}"
+                    th:text="${item.description + ' - ' + item.price + ' €' + ' (in stock: ' + item.inStock + ')'}">
+            </option>
+        </select>
+    </div>
+    <br/>
+    <button type="submit" class="btn btn-primary">Add Item</button>
+    <a th:href="@{/contracts/details.html(contractId=${contract.id})}"
+       class="btn btn-secondary">Cancel</a>
+</form>
+
+</body>
+</html>

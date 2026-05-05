@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+<h2>Contract Details</h2>
+
+<h3 th:text="${contract.name}"></h3>
+<p th:text="${contract.description}"></p>
+<p>Base Price: <span th:text="${contract.basePrice}"></span> €</p>
+
+<h4>Used Items</h4>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Description</th>
+        <th>Price</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${contract.usedItems}">
+        <td th:text="${item.description}"></td>
+        <td th:text="${item.price + ' €'}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/contracts/addItem(contractId=${contract.id})}"
+   class="btn btn-success">+ Add Item</a>
+
+<a href="/contracts.html">← Back to Contracts</a>
+
+</body>
+</html>

@@ -8,29 +8,38 @@
 
 <div th:each="owner : ${listContracts}">
 
-<table id="owners" class="table table-striped">
-  <thead>
-  <tr>
-    <th style="width: 150px;">Name</th>
-    <th style="width: 200px;">Description</th>
-    <th style="width: 120px">basePrice</th>
-    <th>Used Items</th>
+  <h4 th:text="${owner.firstName + ' ' + owner.lastName}"></h4>
+
+  <a th:href="@{/contracts/new(ownerId=${owner.id})}"
+     class="btn btn-sm btn-success"> + Add Contract </a>
+
+  <table th:if="${owner.bookedServices != null and !owner.bookedServices.isEmpty()}"
+         id="owners" class="table table-striped">
+    <thead>
+    <tr>
+      <th style="width: 150px;">Name</th>
+      <th style="width: 200px;">Description</th>
+      <th style="width: 120px">basePrice</th>
+      <th>Used Items</th>
       <th>SUM</th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr th:each="contract : ${owner.bookedServices}">
-      <td th:text="${contract.name}"/>
-      <td th:text="${contract.description}"/>
-      <td th:text="${contract.basePrice}"/>
-      <td th:text="${contract.usedItems.size()}"/>
-      <td>0 €</td>
-  </tr>
-  </tbody>
-</table>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="contract : ${owner.bookedServices}">
+      <td>
+        <a th:href="@{/contracts/details.html(contractId=${contract.id})}"
+           th:text="${contract.name}">
+        </a>
+      </td>
+      <td th:text="${contract.description}"></td>
+      <td th:text="${contract.basePrice}"></td>
+      <td th:text="${contract.usedItems.size()}"></td>
+      <td th:text="${priceSums[contract.id] + ' €'}"></td>
+    </tr>
+    </tbody>
+  </table>
 
 </div>
 
 </body>
 </html>
-

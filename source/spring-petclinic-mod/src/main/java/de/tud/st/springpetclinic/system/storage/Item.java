@@ -27,43 +27,44 @@ import jakarta.persistence.Table;
 @Table(name = "items")
 public class Item extends BaseEntity {
 
-    private String description;
+	private String description;
 
-    private int inStock;
+	private int inStock;
 
-    private double price;
+	private double price;
 
-    public Item(String description, int inStock, double price) {
-        this.description = description;
-        this.inStock = inStock;
-        this.price = price;
-    }
+	public Item(String description, int inStock, double price) {
+		this.description = description;
+		this.inStock = inStock;
+		this.price = price;
+	}
 
-    @SuppressWarnings("unused")
-    protected Item() {
-    }
+	@SuppressWarnings("unused")
+	protected Item() {
+	}
 
-    public String getDescription() {
-        return description;
-    }
+	public String getDescription() {
+		return description;
+	}
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
-    public int getInStock() {
-        return inStock;
-    }
+	public int getInStock() {
+		return inStock;
+	}
 
-    public void setInStock(int inStock) {
-        this.inStock = inStock;
-    }
+	public void setInStock(int inStock) {
+		this.inStock = inStock;
+	}
 
-    public double getPrice() {
-        return price;
-    }
+	public double getPrice() {
+		return price;
+	}
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
+	public void setPrice(double price) {
+		this.price = price;
+	}
+
 }

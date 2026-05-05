@@ -24,6 +24,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import de.tud.st.springpetclinic.medication.services.Contract;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * @author Karl Kegel
@@ -31,16 +34,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ItemController {
 
-	//autowired components, you can expect them to be available at runtime:
+	// autowired components, you can expect them to be available at runtime:
 	private final ContractRepository contractRepository;
+
 	private final ContractHandler contractHandler;
+
 	private final Storage storage;
 
-
-	//Constructor is used for injection
-	public ItemController(ContractRepository contractRepository,
-                          ContractHandler contractHandler,
-                          Storage storage) {
+	// Constructor is used for injection
+	public ItemController(ContractRepository contractRepository, ContractHandler contractHandler, Storage storage) {
 		this.contractRepository = contractRepository;
 		this.contractHandler = contractHandler;
 		this.storage = storage;
@@ -49,5 +51,30 @@ public class ItemController {
 	/*
 	 * TODO Task 1.d Add an item to a contract. Use ContractHandler.useItem(...)
 	 */
+	@GetMapping("/contracts/addItem")
+	public String showAddItemForm(@RequestParam int contractId, Model model) {
+		var contract = contractRepository.findById(contractId);
+		if (contract.isPresent()) {
+			model.addAttribute("contract", contract.get());
+		}
+		var items = storage.findAll();
+		model.addAttribute("items", items);
+		return "contracts/addItem";
+	}
+
+	@PostMapping("/contracts/addItem")
+	public String addItemToContract(@RequestParam int contractId, @RequestParam int itemId, Model model) {
+		var contract = contractRepository.findById(contractId);
+		if (contract.isPresent()) {
+			for (var item : storage.findAll()) {
+				if (item.getId() == itemId) {
+					Contract c = contractHandler.useItem(item, contract.get());
+					contractRepository.save(c);
+					break;
+				}
+			}
+		}
+		return "redirect:/contracts/details.html?contractId=" + contractId;
+	}
 
 }
